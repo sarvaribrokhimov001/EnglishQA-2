@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -8,7 +8,7 @@ import QuestionCard from "@/components/QuestionCard";
 import SearchInput from "@/components/SearchInput";
 import { englishGrammarQuestions } from "@/data/englishGrammarData";
 
-export default function QuestionsPage() {
+function QuestionsContent() {
   const searchParams = useSearchParams();
   const initialLevel = searchParams.get("level") || "All";
   const [search, setSearch] = useState("");
@@ -76,5 +76,12 @@ export default function QuestionsPage() {
         )}
       </main>
     </ProtectedRoute>
+  );
+}
+export default function QuestionsPage() {
+  return (
+    <Suspense fallback={<div> Loading questions.... </div>}>
+      <QuestionsContent />
+    </Suspense>
   );
 }
